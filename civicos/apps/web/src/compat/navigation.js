@@ -38,6 +38,7 @@ export function redirect(path) {
   throw new RedirectSignal(path);
 }
 
+/** A missing record: the page shows this message (there is no /404 route, which used to send users to the home page). */
 export function notFound() {
-  redirect("/404");
+  throw new Error("This item was not found, or you do not have access to it.");
 }

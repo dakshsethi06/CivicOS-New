@@ -72,10 +72,10 @@ const stats = [
 ];
 
 const TEAM = [
-  { img: '/Navneet.jpeg', name: 'Navneet', role: 'Engineering & Architecture', anchor: 0.125 },
-  { img: '/Daksh.jpg', name: 'Daksh', role: 'Systems & Infrastructure', anchor: 0.375 },
-  { img: '/Niharika.jpeg', name: 'Niharika', role: 'Product & Intelligence', anchor: 0.625 },
-  { img: '/Aastha.jpg', name: 'Aastha', role: 'Design & Experience', anchor: 0.875 },
+  { img: '/Navneet.jpeg', name: 'Navneet', anchor: 0.125 },
+  { img: '/Daksh.jpg', name: 'Daksh', anchor: 0.375 },
+  { img: '/Niharika.jpeg', name: 'Niharika', anchor: 0.625 },
+  { img: '/Aastha.jpg', name: 'Aastha', anchor: 0.875 },
 ];
 
 function LanyardSection() {
@@ -187,7 +187,7 @@ function LanyardSection() {
           display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', pointerEvents: 'none',
         }}
       >
-        {TEAM.map(({ name, role }) => (
+        {TEAM.map(({ name }) => (
           <div key={name} className="flex flex-col items-center justify-center px-2 text-center select-none">
             <div
               style={{
@@ -204,12 +204,6 @@ function LanyardSection() {
               >
                 {name}
               </span>
-              <p
-                style={{ color: '#8BA3C5' }}
-                className="text-[10px] sm:text-[11px] font-medium tracking-widest uppercase mt-0.5"
-              >
-                {role}
-              </p>
             </div>
           </div>
         ))}
@@ -290,7 +284,7 @@ export default function Landing() {
               </h1>
 
               {/* Subheading */}
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#F0ECDD]/90 font-normal drop-shadow-md max-w-xl">
+              <p style={{ color: "#FFFFFF", opacity: 1 }} className="relative z-10 mt-6 text-base sm:text-lg leading-relaxed font-normal drop-shadow-md max-w-xl">
                 CivicOS transforms complex municipal records into decisive operational intelligence:
                 predicting infrastructure failures, resolving public grievances faster, and elevating citizen transparency.
               </p>

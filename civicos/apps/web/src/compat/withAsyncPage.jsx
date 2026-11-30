@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { isRedirect } from "./navigation";
 
 /**
@@ -9,6 +9,8 @@ import { isRedirect } from "./navigation";
 export function withAsyncPage(AsyncComponent) {
   return function WrappedPage(props) {
     const location = useLocation();
+    // Route parameters such as :id in /complaints/:id (Next.js passed these as `params`)
+    const routeParams = useParams();
     const [element, setElement] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -22,7 +24,7 @@ export function withAsyncPage(AsyncComponent) {
       setError(null);
 
       // Invoke the async component with standard props: searchParams and params
-      Promise.resolve(AsyncComponent({ ...props, searchParams: Promise.resolve(searchParams), params: Promise.resolve(props.params || {}) }))
+      Promise.resolve(AsyncComponent({ ...props, searchParams: Promise.resolve(searchParams), params: Promise.resolve({ ...routeParams, ...(props.params || {}) }) }))
         .then((result) => {
           if (active) {
             setElement(result);
