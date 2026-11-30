@@ -10,17 +10,17 @@ export default function AuthLayout() {
       {/* Scanner Background Canvas */}
       <div className="absolute inset-0 z-0 pointer-events-auto">
         <Scanner
-          color1="#120f79"
-          color2="#232aaf"
-          color3="#0c1c59"
+          color1="#0c1c59"
+          color2="#1d2bb0"
+          color3="#222775"
           speed={0.5}
-          sweepSpeed={0.25}
+          sweepSpeed={0.3}
           sweepWidth={1.6}
           trail={0.5}
           ripple={0.22}
           bandDensity={11}
           glow={0.6}
-          scanDirection="vertical"
+          scanDirection="diagonal"
           colorSpread={0.7}
           scanline
           scanlineIntensity={0.5}

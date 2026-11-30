@@ -22,9 +22,9 @@ class Settings(BaseSettings):
     # Google Gemini: answers and embeddings. Without a key the assistant still answers, by showing the retrieved
     # sources themselves, and retrieval falls back to keyword search.
     gemini_api_key: str | None = None
-    gemini_model: str = "gemini-3.8-flash"
+    gemini_model: str = "gemini-3.5-flash"
     # tried in order when the main model is overloaded or rate-limited (HTTP 429/5xx)
-    gemini_fallback_models: list[str] = ["gemini-flash-lite-latest", "gemini-3.7-flash"]
+    gemini_fallback_models: list[str] = ["gemini-3.1-flash-lite", "gemini-3.8-flash"]
     gemini_embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 768                 # must match vector(768) in supabase/migrations/0017_rag_vectors.sql
 
@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     # Re-ranking: retrieve more candidates, then a fast model scores how well each passage answers the question
     rag_rerank: bool = True
     rag_candidates: int = 16
-    gemini_rerank_model: str = "gemini-flash-lite-latest"
+    gemini_rerank_model: str = "gemini-3.1-flash-lite"
 
     # Background jobs. With a Redis URL, jobs run on the Celery worker (app/worker.py), which also retrains models
     # nightly. Without one, the API runs jobs in its own process.

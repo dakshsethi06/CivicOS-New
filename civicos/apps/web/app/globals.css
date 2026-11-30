@@ -11,15 +11,15 @@
   --color-frost: #8BA3C5;      /* Frost Blue - Vibrant Glacier Accent */
   --color-moonlight: #F0ECDD;  /* Moonlight - Warm Cream Primary Text */
 
-  /* UI Tokens mapped for Dark Theme */
+  /* UI Tokens mapped for Dark Glass Theme */
   --color-base: #02122F;       /* Oxford Blue Canvas */
-  --color-panel: #0d1b38;      /* Elevated Dark Container */
-  --color-panel-card: #152445; /* Dark Card Surface */
-  --color-raised: #1d2e54;     /* Elevated State */
-  --color-line: rgba(73, 91, 125, 0.4); /* Steel borders */
+  --color-panel: rgba(13, 27, 56, 0.45);      /* Frosted Dark Container */
+  --color-panel-card: rgba(21, 36, 69, 0.45); /* Dark Glass Card Surface */
+  --color-raised: rgba(29, 46, 84, 0.55);     /* Elevated Glass State */
+  --color-line: rgba(255, 255, 255, 0.12);    /* Glass border highlights */
   --color-ink: #F0ECDD;        /* Moonlight Text */
   --color-muted: #8BA3C5;      /* Frost secondary text */
-  --color-faint: #495B7D;      /* Steel tertiary text */
+  --color-faint: #607294;      /* Steel tertiary text */
   --color-accent: #8BA3C5;     /* Frost Blue primary accent */
   --color-accent-soft: rgba(139, 163, 197, 0.15);
   --color-accent-ink: #02122F; /* Oxford text on frost accent buttons */
