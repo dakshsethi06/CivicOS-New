@@ -49,7 +49,7 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="relative flex min-h-screen bg-black text-[#F0ECDD] overflow-x-hidden">
+    <div className="relative flex min-h-screen bg-black text-[#F0ECDD] overflow-x-clip">
       {/* LightPillar Ambient Canvas in the background */}
       <div className="fixed inset-0 z-0 pointer-events-auto opacity-70">
         <LightPillar
@@ -76,11 +76,14 @@ export default function AppLayout() {
         />
       </div>
 
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-white/10 bg-[#02122F]/70 px-3 py-5 backdrop-blur-xl md:flex print:!hidden relative z-10 shadow-2xl">
+      {/* Fixed to the window, so it stays in place however long the page is */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-white/10 bg-[#02122F]/70 px-3 py-5 backdrop-blur-xl md:flex print:!hidden shadow-2xl">
         <div className="px-3 pb-6">
           <Logo />
         </div>
-        <SidebarNav items={navFor(role || "citizen")} />
+        <div className="min-h-0 flex-1 overflow-y-auto" data-lenis-prevent>
+          <SidebarNav items={navFor(role || "citizen")} />
+        </div>
 
         <div className="mt-auto border-t border-white/10 px-3 pt-4">
           <Link to="/account" className="group block rounded-lg" title="Account and password">
@@ -100,7 +103,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col md:pl-60 print:!pl-0">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-white/10 bg-[#02122F]/65 px-4 backdrop-blur-xl md:px-6 print:hidden shadow-sm">
           <div className="flex min-w-0 items-center gap-3">
             <span className="truncate text-sm font-medium text-[#F0ECDD]">{orgId ? org?.name ?? "Organization" : "CivicOS for residents"}</span>

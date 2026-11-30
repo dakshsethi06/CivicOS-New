@@ -29,6 +29,7 @@ import TasksPageRaw from "@/app/(app)/tasks/page";
 import TaskDetailPageRaw from "@/app/(app)/tasks/[id]/page";
 import AssistantPageRaw from "@/app/(app)/assistant/page";
 import DocumentsPageRaw from "@/app/(app)/assistant/documents/page";
+import OpenDocumentPage from "@/app/(app)/assistant/documents/[id]/open/page";
 import InsightsPageRaw from "@/app/(app)/insights/page";
 import AnalyticsPageRaw from "@/app/(app)/analytics/page";
 import SettingsPageRaw from "@/app/(app)/settings/page";
@@ -118,6 +119,7 @@ export default function App() {
         <Route path="/tasks/:id" element={<TaskDetailPage />} />
         <Route path="/assistant" element={<AssistantPage />} />
         <Route path="/assistant/documents" element={<DocumentsPage />} />
+        <Route path="/assistant/documents/:id/open" element={<OpenDocumentPage />} />
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
