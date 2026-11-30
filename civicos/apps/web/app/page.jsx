@@ -23,6 +23,7 @@ import DarkVeil from "@/src/Reactbits/DarkVeil/DarkVeil";
 import Lanyard from "@/src/Reactbits/Lanyards/Lanyard";
 import SplineScene from "@/src/components/SplineScene";
 import GooeyNav from "@/src/Reactbits/Gooeynav/GooeyNav";
+import LiquidEther from "@/src/Reactbits/LiquidEther/LiquidEther";
 
 const modules = [
   {
@@ -247,98 +248,137 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Section 1: Spline 3D Experience (Full Viewport Height) */}
-      <section className="relative w-full h-screen overflow-hidden border-b border-[#495B7D]/20 bg-black">
-        <SplineScene scene="https://prod.spline.design/W6IaiEvZlAWWeBgH/scene.splinecode" />
-      </section>
-
-      {/* Section 2: Hero Section with Interactive DarkVeil Canvas */}
-      <section id="overview" className="relative w-full h-screen flex items-center justify-center overflow-hidden border-b border-[#495B7D]/30 bg-black">
-        {/* DarkVeil Background layer */}
+      {/* Combined Section 1 & 2: Single Continuous LiquidEther Experience */}
+      <div className="relative w-full">
+        {/* Continuous LiquidEther Background Canvas spanning both sections */}
         <div className="absolute inset-0 z-0 pointer-events-auto">
+          <LiquidEther
+            colors={["#5227FF", "#222775", "#222478"]}
+            mouseForce={20}
+            cursorSize={100}
+            persistence={0.75}
+            autoDemo
+            autoSpeed={0.5}
+            autoIntensity={2.2}
+            intensity={1}
+            viscosity={0}
+            resolution={0.5}
+            clickBurst
+            bounceEdges={false}
+            intro
+            lightMode={false}
+          />
+        </div>
+
+        {/* Section 1: Spline 3D Experience */}
+        <section className="relative z-10 w-full h-screen overflow-hidden">
+          <div className="relative w-full h-full pointer-events-auto">
+            <SplineScene scene="https://prod.spline.design/W6IaiEvZlAWWeBgH/scene.splinecode" />
+          </div>
+        </section>
+
+        {/* Section 2: Hero Section with Overview Content */}
+        <section id="overview" className="relative z-10 w-full h-screen overflow-hidden">
+          {/* Foreground Content Container spanning full screen */}
+          <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col justify-between py-16 sm:py-20 pointer-events-none">
+            {/* Top-Left Content: Headline, Paragraph, Action Buttons */}
+            <div className="max-w-2xl text-left pt-6 sm:pt-10 pointer-events-auto">
+              {/* Main Headline */}
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.08] drop-shadow-md text-[#F0ECDD]">
+                Intelligence for <br className="hidden sm:inline" />
+                <span className="text-gradient-frost">Better Cities.</span>
+              </h1>
+
+              {/* Subheading */}
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#F0ECDD]/90 font-normal drop-shadow-md max-w-xl">
+                CivicOS transforms complex municipal records into decisive operational intelligence:
+                predicting infrastructure failures, resolving public grievances faster, and elevating citizen transparency.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Link
+                  href="/register"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#8BA3C5] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#02122F] shadow-lg shadow-[#8BA3C5]/20 hover:bg-[#FFFFFF] transition-all hover:scale-[1.02]"
+                >
+                  <span>Register a Municipality</span>
+                  <ArrowRight className="size-4.5 text-[#02122F]" />
+                </Link>
+                <Link
+                  href="/join"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#8BA3C5]/40 bg-[#0d1b38]/90 px-7 py-3.5 text-sm sm:text-base font-semibold text-[#F0ECDD] shadow-lg shadow-black/30 hover:bg-[#152445] hover:border-[#8BA3C5] hover:text-[#FFFFFF] transition-all"
+                >
+                  <Users2 className="size-4.5 text-[#8BA3C5]" />
+                  <span className="text-[#F0ECDD]">File a Citizen Report</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Bottom-Right Content: Glassmorphic Bullet Card */}
+            <div className="flex justify-end pb-4 sm:pb-6 pointer-events-auto">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-xl p-5 shadow-2xl shadow-black/60 max-w-sm w-full">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8BA3C5] mb-3 flex items-center gap-1.5">
+                  <Sparkles className="size-3.5 text-[#8BA3C5]" />
+                  <span>Architecture Highlights</span>
+                </div>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <span className="mt-1 size-2 rounded-full bg-[#8BA3C5] shadow-[0_0_8px_#8BA3C5] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#F0ECDD]">
+                      <ShieldCheck className="size-4 text-[#8BA3C5] shrink-0" />
+                      <span>Strict Tenant Isolation (RLS)</span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-1 size-2 rounded-full bg-[#8BA3C5] shadow-[0_0_8px_#8BA3C5] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#F0ECDD]">
+                      <FileCheck2 className="size-4 text-[#8BA3C5] shrink-0" />
+                      <span>Zero Hallucinated Metrics</span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-1 size-2 rounded-full bg-[#8BA3C5] shadow-[0_0_8px_#8BA3C5] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#F0ECDD]">
+                      <Cpu className="size-4 text-[#8BA3C5] shrink-0" />
+                      <span>Machine Learning Ops</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Main Body Content Sections (Section 3 with Interactive DarkVeil Canvas) */}
+      <main id="platform" className="relative flex-1 bg-black overflow-hidden">
+        {/* DarkVeil Background layer for Section 3 */}
+        <div className="absolute inset-0 z-0 pointer-events-auto opacity-75">
           <DarkVeil
-            color="#02122f"
-            speed={0.5}
+            color="#1227ff"
+            speed={0.4}
             scale={1}
             rotation={0}
             flow={1}
             warp={0}
             variation={0}
             sheen={0}
-            glow={0.4}
-            brightness={1}
+            glow={0.35}
+            brightness={0.9}
             grain={0.03}
             quality={0.5}
             fade={0}
             opacity={1}
             mouseInteraction
-            mouseStrength={1}
+            mouseStrength={0.8}
             intro
             lightMode={false}
           />
         </div>
 
-        {/* Foreground Content */}
-        <div className="relative z-10 mx-auto max-w-4xl px-6 py-20 text-center pointer-events-none">
-          {/* Tagline Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full glow-pill-dark px-4 py-1.5 text-xs font-semibold text-[#8BA3C5] mb-8 pointer-events-auto">
-            <Sparkles className="size-3.5 text-[#8BA3C5]" />
-            <span className="tracking-wide uppercase text-[11px] text-[#F0ECDD]">The Operating System for Modern Cities</span>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl leading-[1.06] drop-shadow-md">
-            Intelligence for <br className="hidden sm:inline" />
-            <span className="text-gradient-frost">Better Cities.</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="mt-6 text-lg sm:text-xl leading-relaxed text-[#8BA3C5] max-w-2xl mx-auto font-normal drop-shadow-sm">
-            CivicOS transforms complex municipal records into decisive operational intelligence:
-            predicting infrastructure failures, resolving public grievances faster, and elevating citizen transparency.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto">
-            <Link
-              href="/register"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#8BA3C5] px-7 py-4 text-base font-semibold text-[#02122F] shadow-lg shadow-[#8BA3C5]/20 hover:bg-[#FFFFFF] transition-all hover:scale-[1.02]"
-            >
-              <span>Register a Municipality</span>
-              <ArrowRight className="size-5 text-[#02122F]" />
-            </Link>
-            <Link
-              href="/join"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#8BA3C5]/40 bg-[#0d1b38]/90 px-7 py-4 text-base font-semibold text-[#F0ECDD] shadow-lg shadow-black/30 hover:bg-[#152445] hover:border-[#8BA3C5] hover:text-[#FFFFFF] transition-all"
-            >
-              <Users2 className="size-5 text-[#8BA3C5]" />
-              <span className="text-[#F0ECDD]">File a Citizen Report</span>
-            </Link>
-          </div>
-
-          {/* Trust Badges */}
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs font-medium text-[#8BA3C5] pointer-events-auto">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4.5 text-[#F0ECDD]" />
-              <span>Strict Tenant Isolation (RLS)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <FileCheck2 className="size-4.5 text-[#F0ECDD]" />
-              <span>Zero Hallucinated Metrics</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Cpu className="size-4.5 text-[#F0ECDD]" />
-              <span>Machine Learning Ops</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Body Content Sections */}
-      <main id="platform" className="flex-1 bg-[#02122F]">
-        <section className="relative mx-auto max-w-7xl px-6 pt-12 pb-24 sm:pb-32 subtle-grid-dark">
+        <section className="relative z-10 mx-auto max-w-7xl px-6 pt-16 pb-24 sm:pb-32 pointer-events-none">
           {/* Quick Metrics Ticker */}
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 pointer-events-auto">
             {stats.map(({ value, label, note }) => (
               <div
                 key={label}
@@ -352,7 +392,7 @@ export default function Landing() {
           </div>
 
           {/* Primary Modules Grid */}
-          <div className="mt-24">
+          <div className="mt-24 pointer-events-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl font-bold tracking-tight text-[#FFFFFF]">
                 Architected for municipal performance
@@ -393,7 +433,7 @@ export default function Landing() {
           </div>
 
           {/* User Portals Section */}
-          <div className="mt-24 rounded-3xl border border-[#495B7D]/50 bg-[#0d1b38]/60 p-8 sm:p-12 shadow-lg frosted-glass-dark">
+          <div className="mt-24 rounded-3xl border border-[#495B7D]/50 bg-[#0d1b38]/60 p-8 sm:p-12 shadow-lg frosted-glass-dark pointer-events-auto">
             <div className="max-w-2xl mx-auto text-center mb-10">
               <h3 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF]">Choose your portal</h3>
               <p className="mt-2 text-sm text-[#8BA3C5]">

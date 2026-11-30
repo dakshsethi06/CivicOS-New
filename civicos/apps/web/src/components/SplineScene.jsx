@@ -24,11 +24,11 @@ export default function SplineScene({ scene = 'https://prod.spline.design/W6IaiE
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-full overflow-hidden bg-black [touch-action:pan-y] ${className}`}
+      className={`relative w-full h-full overflow-hidden [touch-action:pan-y] ${className}`}
     >
       <Suspense
         fallback={
-          <div className="absolute inset-0 flex items-center justify-center bg-black text-[#8BA3C5] text-sm font-sans">
+          <div className="absolute inset-0 flex items-center justify-center text-[#8BA3C5] text-sm font-sans">
             <div className="flex items-center gap-3">
               <div className="size-5 border-2 border-[#8BA3C5] border-t-transparent rounded-full animate-spin" />
               <span>Loading 3D Experience...</span>
@@ -38,7 +38,7 @@ export default function SplineScene({ scene = 'https://prod.spline.design/W6IaiE
       >
         <Spline
           scene={scene}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: '100%', height: '100%', background: 'transparent' }}
         />
       </Suspense>
 
