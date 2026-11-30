@@ -29,14 +29,15 @@ export default function LoginPage() {
       return;
     }
 
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    const { data: signedIn, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
     if (signInError) {
       setError(signInError.message);
       setSubmitting(false);
       return;
     }
 
-    navigate("/dashboard");
+    const role = signedIn?.user?.app_metadata?.role;
+    navigate(role === "field_worker" ? "/employee" : role === "dept_officer" ? "/work?who=me" : role === "citizen" ? "/complaints" : "/dashboard");
   }
 
   return (
