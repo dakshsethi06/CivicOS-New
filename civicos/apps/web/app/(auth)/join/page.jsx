@@ -57,28 +57,62 @@ export default function JoinPage() {
   }
 
   return (
-    <Card className="p-6">
-      <h1 className="text-xl font-semibold tracking-tight">Resident sign-up</h1>
-      <p className="mt-1 text-sm text-muted">
-        Create one account to report civic problems to any municipality on CivicOS and follow their progress. You choose the municipality when you report a problem.
+    <div className="rounded-3xl border border-white/15 bg-white/[0.05] p-8 shadow-2xl backdrop-blur-2xl text-[#F0ECDD]">
+      <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-sm">Resident sign-up</h1>
+      <p className="mt-1 text-sm text-[#8BA3C5]">
+        Create one account to report civic problems to any municipality on CivicOS and follow their progress.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <ErrorNote message={error || undefined} />
-        <Field label="Your name" name="full_name" autoComplete="name" required />
-        <Field label="Email" name="email" type="email" autoComplete="email" required hint="Gmail, Outlook, Hotmail, Live, Yahoo or iCloud (or an official .gov.in address)." />
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#8BA3C5] mb-2">
+            Your name
+          </label>
+          <input
+            name="full_name"
+            autoComplete="name"
+            required
+            placeholder="Aarav Sharma"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-[#F0ECDD] placeholder:text-white/30 backdrop-blur-md transition-all focus:border-[#8BA3C5] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#8BA3C5]/30"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#8BA3C5] mb-2">
+            Email
+          </label>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="aarav@gmail.com"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-[#F0ECDD] placeholder:text-white/30 backdrop-blur-md transition-all focus:border-[#8BA3C5] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#8BA3C5]/30"
+          />
+          <span className="mt-1.5 block text-xs text-[#8BA3C5]/70">
+            Gmail, Outlook, Hotmail, Live, Yahoo or iCloud (or an official .gov.in address).
+          </span>
+        </div>
+
         <PasswordField />
-        <Button type="submit" className="w-full" disabled={submitting}>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full mt-2 inline-flex items-center justify-center rounded-xl bg-[#8BA3C5] px-4 py-3 text-sm font-semibold text-[#02122F] shadow-lg shadow-[#8BA3C5]/20 hover:bg-white transition-all duration-200 hover:scale-[1.01] disabled:opacity-50"
+        >
           {submitting ? "Creating account..." : "Create account"}
-        </Button>
+        </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted">
+      <p className="mt-8 pt-6 border-t border-white/10 text-center text-xs text-[#8BA3C5]">
         Already have an account?{" "}
-        <Link href="/login" className="text-accent hover:underline">
+        <Link href="/login" className="font-medium text-white hover:text-[#8BA3C5] transition-colors underline underline-offset-2">
           Sign in
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }

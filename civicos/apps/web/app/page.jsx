@@ -382,9 +382,9 @@ export default function Landing() {
             {stats.map(({ value, label, note }) => (
               <div
                 key={label}
-                className="rounded-2xl border border-[#495B7D]/40 bg-[#0d1b38]/70 p-6 text-center shadow-md frosted-glass-dark"
+                className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 text-center shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:-translate-y-1"
               >
-                <div className="text-3xl font-extrabold text-[#FFFFFF] tracking-tight">{value}</div>
+                <div className="text-3xl font-extrabold text-[#FFFFFF] tracking-tight drop-shadow-sm">{value}</div>
                 <div className="mt-1.5 text-xs font-semibold text-[#8BA3C5]">{label}</div>
                 <div className="mt-0.5 text-[11px] text-[#495B7D]">{note}</div>
               </div>
@@ -406,26 +406,26 @@ export default function Landing() {
               {modules.map(({ icon: Icon, title, badge, description, stat, statLabel }) => (
                 <div
                   key={title}
-                  className="card-elevation-dark relative flex flex-col justify-between rounded-2xl p-8"
+                  className="relative flex flex-col justify-between rounded-2xl p-8 border border-white/10 bg-white/[0.05] backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(18,39,255,0.25)]"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="grid size-12 place-items-center rounded-xl bg-[#23354D] text-[#8BA3C5] ring-1 ring-[#8BA3C5]/20">
+                      <div className="grid size-12 place-items-center rounded-xl bg-white/[0.08] text-[#8BA3C5] border border-white/10 shadow-inner">
                         <Icon className="size-6" />
                       </div>
-                      <span className="rounded-full bg-[#23354D] border border-[#8BA3C5]/30 px-3 py-1 text-xs font-semibold text-[#8BA3C5]">
+                      <span className="rounded-full bg-white/[0.06] border border-white/15 px-3 py-1 text-xs font-semibold text-[#8BA3C5]">
                         {badge}
                       </span>
                     </div>
                     <h3 className="text-xl font-bold text-[#FFFFFF]">{title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#8BA3C5]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#F0ECDD]/80">
                       {description}
                     </p>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-[#495B7D]/30 flex items-center justify-between text-xs">
+                  <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs">
                     <span className="font-semibold text-[#F0ECDD]">{stat}</span>
-                    <span className="text-[#495B7D]">{statLabel}</span>
+                    <span className="text-[#8BA3C5]/80">{statLabel}</span>
                   </div>
                 </div>
               ))}
@@ -433,7 +433,7 @@ export default function Landing() {
           </div>
 
           {/* User Portals Section */}
-          <div className="mt-24 rounded-3xl border border-[#495B7D]/50 bg-[#0d1b38]/60 p-8 sm:p-12 shadow-lg frosted-glass-dark pointer-events-auto">
+          <div className="mt-24 rounded-3xl border border-white/15 bg-white/[0.04] p-8 sm:p-12 shadow-2xl backdrop-blur-2xl pointer-events-auto">
             <div className="max-w-2xl mx-auto text-center mb-10">
               <h3 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF]">Choose your portal</h3>
               <p className="mt-2 text-sm text-[#8BA3C5]">
@@ -443,13 +443,13 @@ export default function Landing() {
 
             <div className="grid gap-6 md:grid-cols-3">
               {/* City Admin */}
-              <div className="flex flex-col justify-between rounded-2xl border border-[#495B7D]/40 bg-[#152445]/60 p-6 transition-all hover:bg-[#152445] hover:border-[#8BA3C5]/60">
+              <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-xl p-6 transition-all duration-300 hover:bg-white/[0.09] hover:border-white/25 hover:-translate-y-1 shadow-lg">
                 <div>
                   <div className="grid size-10 place-items-center rounded-lg bg-[#8BA3C5] text-[#02122F] mb-4 shadow-sm">
                     <Building2 className="size-5" />
                   </div>
                   <h4 className="font-bold text-base text-[#FFFFFF]">City Administrators</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#8BA3C5]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#F0ECDD]/80">
                     Oversee city-wide KPIs, configure ward budgets, inspect 3-year forecasts, and audit municipal staff workflows.
                   </p>
                 </div>
@@ -462,13 +462,13 @@ export default function Landing() {
               </div>
 
               {/* Department Officer */}
-              <div className="flex flex-col justify-between rounded-2xl border border-[#495B7D]/40 bg-[#152445]/60 p-6 transition-all hover:bg-[#152445] hover:border-[#8BA3C5]/60">
+              <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-xl p-6 transition-all duration-300 hover:bg-white/[0.09] hover:border-white/25 hover:-translate-y-1 shadow-lg">
                 <div>
-                  <div className="grid size-10 place-items-center rounded-lg bg-[#495B7D] text-[#FFFFFF] mb-4 shadow-sm">
+                  <div className="grid size-10 place-items-center rounded-lg bg-white/15 text-[#FFFFFF] mb-4 shadow-sm border border-white/10">
                     <BarChart3 className="size-5" />
                   </div>
                   <h4 className="font-bold text-base text-[#FFFFFF]">Department Officers</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#8BA3C5]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#F0ECDD]/80">
                     Manage water supply pressure, optimize solid waste truck routing via OR-Tools, and dispatch field workers.
                   </p>
                 </div>
@@ -481,13 +481,13 @@ export default function Landing() {
               </div>
 
               {/* Citizen */}
-              <div className="flex flex-col justify-between rounded-2xl border border-[#495B7D]/40 bg-[#152445]/60 p-6 transition-all hover:bg-[#152445] hover:border-[#8BA3C5]/60">
+              <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.05] backdrop-blur-xl p-6 transition-all duration-300 hover:bg-white/[0.09] hover:border-white/25 hover:-translate-y-1 shadow-lg">
                 <div>
-                  <div className="grid size-10 place-items-center rounded-lg bg-[#23354D] text-[#8BA3C5] mb-4 shadow-sm ring-1 ring-[#8BA3C5]/30">
+                  <div className="grid size-10 place-items-center rounded-lg bg-white/10 text-[#8BA3C5] mb-4 shadow-sm border border-white/10">
                     <Users2 className="size-5" />
                   </div>
                   <h4 className="font-bold text-base text-[#FFFFFF]">Citizens & Residents</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#8BA3C5]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#F0ECDD]/80">
                     Report road potholes, garbage accumulation, or water disruptions with photo uploads and map pins.
                   </p>
                 </div>

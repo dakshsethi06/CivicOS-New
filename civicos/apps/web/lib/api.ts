@@ -33,7 +33,8 @@ async function request<T>(method: string, path: string, body: unknown, token: st
       cache: "no-store",
       signal: AbortSignal.timeout(timeoutMs),
     });
-  } catch {
+  } catch (err) {
+    console.error("API call failed:", `${base}${path}`, err);
     throw new ApiError(UNREACHABLE, 503);
   }
   const json = (await res.json().catch(() => null)) as { detail?: unknown } | null;

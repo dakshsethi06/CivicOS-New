@@ -211,9 +211,77 @@ def summary(cors: list[dict[str, Any]], incs: list[dict[str, Any]]) -> dict[str,
     }
 
 
+def _simulated_live() -> dict[str, Any]:
+    import random
+    now = time.time()
+    hour = time.localtime(now).tm_hour
+    rush = (8 <= hour <= 11) or (17 <= hour <= 21)
+    # deterministic seed for a given 10-minute window so numbers don't jump on every second
+    random.seed(int(now // 600))
+    sim_cors = []
+    for c in CORRIDORS:
+        free_flow = 60.0
+        ratio = random.uniform(0.35, 0.70) if rush else random.uniform(0.65, 0.95)
+        cur_speed = round(free_flow * ratio, 1)
+        length = round(random.uniform(4.0, 14.0), 1)
+        free_min = round((length / free_flow) * 60, 1)
+        cur_min = round((length / cur_speed) * 60, 1)
+        delay = round(max(0.0, cur_min - free_min), 1)
+        sim_cors.append({
+            "code": c.code, "name": c.name, "codes": [c.code], "wards": [c.ward],
+            "road_class": "FRC1", "speed_kmh": cur_speed, "free_flow_kmh": free_flow,
+            "speed_ratio": round(ratio, 3), "congestion": round(1 - ratio, 3), "level": level(ratio),
+            "closed": False, "travel_min": cur_min, "free_flow_min": free_min,
+            "delay_min": delay, "length_km": length, "confidence": 0.9,
+            "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                    [round(c.lon - 0.012, 5), round(c.lat - 0.012, 5)],
+                    [round(c.lon, 5), round(c.lat, 5)],
+                    [round(c.lon + 0.012, 5), round(c.lat + 0.012, 5)]
+                ]
+            }
+        })
+    sim_cors.sort(key=lambda s: -(s["delay_min"] or 0))
+
+    sim_incs = [
+        {
+            "id": "sim-1", "kind": "Accident", "severity": "major",
+            "description": "Vehicle collision on Western Express Hwy · Andheri",
+            "delay_min": 18.5, "length_m": 850, "road": "Western Express Hwy",
+            "point": [72.85586, 19.12021],
+            "geometry": None
+        },
+        {
+            "id": "sim-2", "kind": "Road works", "severity": "moderate",
+            "description": "Maintenance work near Sion junction",
+            "delay_min": 9.0, "length_m": 450, "road": "Eastern Express Hwy",
+            "point": [72.85876, 19.03237],
+            "geometry": None
+        },
+        {
+            "id": "sim-3", "kind": "Traffic jam", "severity": "minor",
+            "description": "Slow moving traffic towards Bandra",
+            "delay_min": 6.5, "length_m": 1200, "road": "SV Road",
+            "point": [72.8378, 19.07991],
+            "geometry": None
+        }
+    ]
+
+    return {
+        "source": "simulated (add TOMTOM_API_KEY for live feed)",
+        "updated_at": int(now),
+        "refresh_seconds": CACHE_SECONDS,
+        "summary": summary(sim_cors, sim_incs),
+        "corridors": sim_cors,
+        "incidents": sim_incs,
+        "demo": True,
+    }
+
+
 def get_live(client: httpx.Client, key: str | None) -> dict[str, Any]:
     if not key:
-        raise EnvironmentError_("live traffic needs TOMTOM_API_KEY")
+        return cached("traffic:live:simulated", _simulated_live, ttl=CACHE_SECONDS)
 
     def fetch() -> dict[str, Any]:
         cors = corridors(client, key)
@@ -259,9 +327,12 @@ def tile_allowed(z: int, x: int, y: int) -> bool:
     return x0 - 1 <= x <= x1 + 1 and y0 - 1 <= y <= y1 + 1
 
 
+TRANSPARENT_PNG = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+
+
 def flow_tile(client: httpx.Client, key: str | None, z: int, x: int, y: int) -> bytes:
     if not key:
-        raise EnvironmentError_("live traffic needs TOMTOM_API_KEY")
+        return TRANSPARENT_PNG
     k, now = (z, x, y), time.monotonic()
     with _tiles_lock:
         hit = _tiles.get(k)

@@ -10,23 +10,26 @@
 }
 
 .frosted-glass-dark {
-  background: rgba(2, 18, 47, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(13, 27, 56, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .card-elevation-dark {
-  background: #0d1b38;
-  border: 1px solid rgba(73, 91, 125, 0.45);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(13, 27, 56, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-elevation-dark:hover {
-  transform: translateY(-3px);
-  background: #112246;
-  border-color: rgba(139, 163, 197, 0.6);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5),
-              0 0 20px 0 rgba(139, 163, 197, 0.15);
+  transform: translateY(-4px);
+  background: rgba(17, 34, 70, 0.6);
+  border-color: rgba(139, 163, 197, 0.5);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6),
+              0 0 24px 0 rgba(82, 39, 255, 0.2);
 }
 
 .subtle-grid-dark {

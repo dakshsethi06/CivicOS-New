@@ -61,43 +61,91 @@ export default function RegisterPage() {
   }
 
   return (
-    <Card className="p-6">
-      <h1 className="text-xl font-semibold tracking-tight">Register a municipality</h1>
-      <p className="mt-1 text-sm text-muted">
+    <div className="rounded-3xl border border-white/15 bg-white/[0.05] p-8 shadow-2xl backdrop-blur-2xl text-[#F0ECDD]">
+      <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-sm">Register a municipality</h1>
+      <p className="mt-1 text-sm text-[#8BA3C5]">
         Creates an isolated workspace on the Free plan. You become its City Administrator.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <ErrorNote message={error || undefined} />
-        <Field label="Organization name" name="org_name" placeholder="Brihanmumbai Municipal Corporation" required />
-        <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-ink">City dataset</span>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#8BA3C5] mb-2">
+            Organization name
+          </label>
+          <input
+            name="org_name"
+            placeholder="Brihanmumbai Municipal Corporation"
+            required
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-[#F0ECDD] placeholder:text-white/30 backdrop-blur-md transition-all focus:border-[#8BA3C5] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#8BA3C5]/30"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#8BA3C5] mb-2">
+            City dataset
+          </label>
           <select
             name="city"
             defaultValue="mumbai"
-            className="w-full rounded-lg border border-line bg-raised px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+            className="w-full rounded-xl border border-white/15 bg-[#0d1b38]/90 px-4 py-3 text-sm text-[#F0ECDD] backdrop-blur-md transition-all focus:border-[#8BA3C5] focus:outline-none focus:ring-2 focus:ring-[#8BA3C5]/30"
           >
             <option value="mumbai">Mumbai: published BMC figures, 2016 to 2025</option>
             <option value="">None: start with an empty workspace</option>
           </select>
-          <span className="mt-1 block text-xs text-muted">
+          <span className="mt-1.5 block text-xs text-[#8BA3C5]/70">
             CivicOS loads only published data. It never generates sample data.
           </span>
-        </label>
-        <Field label="Your name" name="full_name" autoComplete="name" required />
-        <Field label="Email" name="email" type="email" autoComplete="email" required hint="Gmail, Outlook, Hotmail, Live, Yahoo or iCloud (or an official .gov.in address)." />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#8BA3C5] mb-2">
+            Your name
+          </label>
+          <input
+            name="full_name"
+            autoComplete="name"
+            required
+            placeholder="Aarav Sharma"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-[#F0ECDD] placeholder:text-white/30 backdrop-blur-md transition-all focus:border-[#8BA3C5] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#8BA3C5]/30"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#8BA3C5] mb-2">
+            Email
+          </label>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="aarav@mcgm.gov.in"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-[#F0ECDD] placeholder:text-white/30 backdrop-blur-md transition-all focus:border-[#8BA3C5] focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#8BA3C5]/30"
+          />
+          <span className="mt-1.5 block text-xs text-[#8BA3C5]/70">
+            Gmail, Outlook, Hotmail, Live, Yahoo or iCloud (or an official .gov.in address).
+          </span>
+        </div>
+
         <PasswordField />
-        <Button type="submit" className="w-full" disabled={submitting}>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full mt-2 inline-flex items-center justify-center rounded-xl bg-[#8BA3C5] px-4 py-3 text-sm font-semibold text-[#02122F] shadow-lg shadow-[#8BA3C5]/20 hover:bg-white transition-all duration-200 hover:scale-[1.01] disabled:opacity-50"
+        >
           {submitting ? "Creating... (up to a minute if the server is waking up)" : "Create workspace"}
-        </Button>
+        </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted">
+      <p className="mt-8 pt-6 border-t border-white/10 text-center text-xs text-[#8BA3C5]">
         Already registered?{" "}
-        <Link href="/login" className="text-accent hover:underline">
+        <Link href="/login" className="font-medium text-white hover:text-[#8BA3C5] transition-colors underline underline-offset-2">
           Sign in
         </Link>
       </p>
-    </Card>
+    </div>
   );
 }
