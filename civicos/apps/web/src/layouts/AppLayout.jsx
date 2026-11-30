@@ -6,6 +6,7 @@ import { SidebarNav } from "@/components/sidebar";
 import { Badge } from "@/components/ui";
 import { canAccess, navFor, ROLE_LABEL } from "@/lib/permissions";
 import { useAuth, supabase } from "@/src/context/AuthContext";
+import LightPillar from "@/src/Reactbits/LightPillar/LightPillar";
 
 export default function AppLayout() {
   const { role, fullName, orgId, signOut, loading } = useAuth();
@@ -48,24 +49,50 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-panel px-3 py-5 md:flex print:!hidden">
+    <div className="relative flex min-h-screen bg-black text-[#F0ECDD] overflow-x-hidden">
+      {/* LightPillar Ambient Canvas in the background */}
+      <div className="fixed inset-0 z-0 pointer-events-auto opacity-70">
+        <LightPillar
+          topColor="#000000"
+          bottomColor="#0c1c59"
+          intensity={1}
+          glowAmount={0.002}
+          bloom={0.5}
+          pillarWidth={3}
+          pillarHeight={0.4}
+          pillarRotation={25}
+          rotationSpeed={0.3}
+          interactive
+          clickPulse
+          intro
+          quality="high"
+          mixBlendMode="screen"
+          twist={0.4}
+          detail={4}
+          flow={1}
+          noiseIntensity={0.5}
+          fade={0}
+          lightMode={false}
+        />
+      </div>
+
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-white/10 bg-[#02122F]/70 px-3 py-5 backdrop-blur-xl md:flex print:!hidden relative z-10 shadow-2xl">
         <div className="px-3 pb-6">
           <Logo />
         </div>
         <SidebarNav items={navFor(role || "citizen")} />
 
-        <div className="mt-auto border-t border-line px-3 pt-4">
+        <div className="mt-auto border-t border-white/10 px-3 pt-4">
           <Link to="/account" className="group block rounded-lg" title="Account and password">
-            <p className="truncate text-sm font-medium group-hover:text-accent">{fullName}</p>
-            <p className="truncate text-xs text-muted">{ROLE_LABEL[role] || "Member"} · Account</p>
+            <p className="truncate text-sm font-medium text-[#F0ECDD] group-hover:text-accent">{fullName}</p>
+            <p className="truncate text-xs text-[#8BA3C5]">{ROLE_LABEL[role] || "Member"} · Account</p>
           </Link>
           <button
             onClick={async () => {
               await signOut();
               navigate("/login");
             }}
-            className="mt-3 inline-flex items-center gap-2 text-xs text-muted hover:text-ink cursor-pointer"
+            className="mt-3 inline-flex items-center gap-2 text-xs text-[#8BA3C5] hover:text-[#FFFFFF] cursor-pointer transition-colors"
           >
             <LogOut className="size-3.5" aria-hidden="true" />
             Sign out
@@ -73,10 +100,10 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-panel/80 px-4 backdrop-blur-md md:px-6 print:hidden">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-white/10 bg-[#02122F]/65 px-4 backdrop-blur-xl md:px-6 print:hidden shadow-sm">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="truncate text-sm font-medium">{orgId ? org?.name ?? "Organization" : "CivicOS for residents"}</span>
+            <span className="truncate text-sm font-medium text-[#F0ECDD]">{orgId ? org?.name ?? "Organization" : "CivicOS for residents"}</span>
             {orgId ? <Badge tone="accent">{org?.plan_code ?? "free"}</Badge> : <Badge>Resident</Badge>}
           </div>
           <span className="hidden sm:inline-flex"><Badge>Published data only</Badge></span>
@@ -85,13 +112,13 @@ export default function AppLayout() {
               await signOut();
               navigate("/login");
             }}
-            className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink md:hidden"
+            className="inline-flex items-center gap-1.5 text-xs text-[#8BA3C5] hover:text-[#FFFFFF] md:hidden transition-colors"
           >
             <LogOut className="size-3.5" aria-hidden="true" /> Sign out
           </button>
         </header>
         {/* Phones and small tablets: the sidebar is hidden, so the same links scroll across under the header */}
-        <nav aria-label="Main" className="sticky top-14 z-10 flex gap-1 overflow-x-auto border-b border-line bg-panel/95 px-3 py-2 backdrop-blur-md md:hidden print:hidden">
+        <nav aria-label="Main" className="sticky top-14 z-10 flex gap-1 overflow-x-auto border-b border-white/10 bg-[#02122F]/80 px-3 py-2 backdrop-blur-xl md:hidden print:hidden">
           {navFor(role || "citizen").map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return (
@@ -99,7 +126,7 @@ export default function AppLayout() {
                 key={item.href}
                 to={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-sm ${active ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-sm ${active ? "bg-accent-soft font-medium text-accent" : "text-[#8BA3C5] hover:text-[#FFFFFF]"}`}
               >
                 {item.label}
               </Link>
