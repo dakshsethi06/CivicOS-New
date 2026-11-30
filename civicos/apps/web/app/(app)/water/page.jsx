@@ -1,6 +1,7 @@
 import "./page.css";
 import { Clock, Droplets, FlaskConical, Gauge } from "lucide-react";
 import { ForecastChart } from "@/components/analytics/forecast-chart";
+import { LiveForecast } from "@/components/analytics/live-forecast";
 import { BarSeriesChart, ChartCard, EmptyChart, LineSeriesChart } from "@/components/dashboard/charts";
 import { KpiCard } from "@/components/dashboard/panels";
 import { ModuleFilters } from "@/components/module-filters";
@@ -147,6 +148,12 @@ export default async function WaterPage({ searchParams }) {
               Water figures are published only to {water.unfit.history.at(-1)?.year ?? 2024}, so {fYears[0]} is forecast too. Each figure comes with an 80% range that widens with distance; the method behind each is stated under its chart.
             </p>
           </div>
+
+          <LiveForecast series={[
+                { key: "supply", label: "Water supplied, MLD", unit: "MLD", decimals: 0, relative: true, history: supplyF.history, yearLabel: (y) => `${fyLabel(y)}` },
+                { key: "loss", label: "Water lost en route, %", unit: "%", decimals: 1, relative: true, max: 100, history: lossHist, yearLabel: (y) => `${fyLabel(y)}` },
+                { key: "unfit", label: `Unfit samples, %: ${scope}`, unit: "%", decimals: 2, relative: false, max: 100, history: water.unfit.history.map((h) => ({ year: h.year, value: h.value })) },
+            ].filter((x) => x.history.length >= 2)}/>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard title={`Drinking-water samples found unfit, %: ${scope}, forecast to ${fYears.at(-1)}`} question="Will drinking-water quality get better or worse?" note={`Method: ${methodsByYear(unfitFam.chosen_by_horizon, fYears[0], unfitFam.chosen)}, the lowest error when ${unfitFam.backtest_years.join(" and ")} were forecast one year ahead across ${unfitFam.series} series (24 wards and the city): an average miss of ${unfitFam.mae[unfitFam.chosen].toFixed(2)} percentage points, against ${unfitFam.mae.naive.toFixed(2)} for repeating last year. Many wards test near zero, so ranges are in percentage points, not a share of the figure: ${unfitRanges}. Only one year ahead could be tested; later ranges are widened from it.`} source={`${cite(d.sources, ["p25-t7"])} Trained on ${wm.trained_on}.`} table={{ columns: ["Year", "Unfit samples %"], rows: [...water.unfit.history.map((h) => [h.year, h.value]), ...unfitF.map((f) => [`${f.year} (forecast)`, `${fmt.two(f.value)} (${fmt.two(f.lower)} to ${fmt.two(f.upper)})`])] }}>
